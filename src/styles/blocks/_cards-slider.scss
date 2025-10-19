@@ -1,0 +1,19 @@
+@use '../helpers' as *;
+
+.cards-slider {
+  padding-block: var(--section-padding-y);
+
+  &__main {
+    position: relative;
+    padding-bottom: 66px;
+    
+
+    @include mobile {
+      padding-bottom: 56px;
+    }
+
+    @include mobile-s {
+      padding-bottom: 42px;
+    }
+  }
+}

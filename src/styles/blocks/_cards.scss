@@ -1,0 +1,16 @@
+@use '../helpers' as *;
+
+.cards {
+  padding-block: var(--section-padding-y);
+
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+
+    @include mobile {
+      grid-template-columns: repeat(auto-fit, minmax(258px, 1fr));
+    }
+  }
+}

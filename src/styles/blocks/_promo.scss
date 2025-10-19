@@ -1,0 +1,136 @@
+@use '../helpers' as *;
+
+.promo {
+  --promo-content-width: 555px;
+
+  padding-block: fluid(100, 50);
+  background-color: var(--color-dark);
+
+  @include tablet {
+    --promo-content-width: 455px;
+  }
+
+  @include mobile {
+    --promo-content-width: 595px;
+  }
+
+  @include mobile-s {
+    --promo-content-width: 450px;
+  }
+
+  &__main {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    column-gap: 30px;
+
+    @include mobile {
+      flex-direction: column;
+      row-gap: 40px;
+    }
+
+    @include mobile-s {
+      row-gap: 30px;
+    }
+  }
+
+  &__content {
+    max-width: var(--promo-content-width);
+
+    @include mobile {
+      margin-inline: auto;
+      text-align: center;
+    }
+  }
+
+  &__title {
+    line-height: 1.1;
+    letter-spacing: 0.02em;
+    color: var(--color-accent-primary);
+    margin-bottom: 22px;
+
+    @include tablet {
+      line-height: 1.11;
+      margin-bottom: 20px;
+    }
+
+    @include mobile {
+      line-height: 1.04;
+      margin-bottom: 14px;
+    }
+  }
+
+  &__description {
+    @include fluid-text(22, 18);
+    line-height: 1.36;
+    color: var(--color-light);
+    margin-bottom: 40px;
+
+    @include tablet {
+      line-height: 1.4;
+      letter-spacing: 0.06em;
+      margin-bottom: 30px;
+    }
+
+    @include mobile {
+      line-height: 1.44;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+
+    @include mobile {
+      justify-content: center;
+    }
+  }
+
+  &__button {
+    background-color: var(--color-accent-primary);
+
+    @include mobile-xs {
+      flex-grow: 1;
+    }
+
+    &--secondary {
+      background-color: transparent;
+      border: 2px solid var(--color-accent-primary);
+    }
+  }
+
+  &__graphic {
+    position: relative;
+    width: 100%;
+    max-width: 458px;
+    aspect-ratio: 458 / 380;
+
+    @include tablet {
+      max-width: 455px;
+      aspect-ratio: 455 / 332;
+      margin-inline: auto;
+    }
+
+    @include mobile {
+      max-width: 595px;
+      aspect-ratio: 595 / 364;
+    }
+
+    @include mobile-s {
+      max-width: 450px;
+      aspect-ratio: 450 / 275;
+    }
+  }
+
+  &__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: left top;
+  }
+}
+
